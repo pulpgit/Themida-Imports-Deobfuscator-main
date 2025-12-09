@@ -387,11 +387,10 @@ std::vector<std::string> GetVmpSections(ProcessMemory& sMemory)
 			spdlog::info("Section name: {}", (char*)Section.Name);
 			spdlog::info("Entropy: {}\n", Entropy = CalculateEntropy(Section));
 
-			// @note: @colby57: Check if entropy indicates a potentially VMP-protected section
-			// @note: @colby57: Files protected by VMProtect always show entropy above 7.
+
 			if (Entropy > 7.0)
 			{
-				spdlog::warn("Potentially VMP section: {}\n", (char*)Section.Name);
+				spdlog::warn("Potentially VM section: {}\n", (char*)Section.Name);
 				vecVmpSections.emplace_back((char*)Section.Name);
 			}
 		}
